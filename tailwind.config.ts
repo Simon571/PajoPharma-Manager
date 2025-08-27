@@ -1,0 +1,110 @@
+@tailwind.config.ts base;
+ @tailwind.config.ts components;
+ @tailwind.config.ts utilities;
+
+ @layer base {
+  :root {
+    --background: 220 13% 95%; /* Light gray */
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 207 82% 51%; /* Blue #3498DB */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 147 63% 49%; /* Green #2ECC71 */
+    --secondary-foreground: 145 63% 98%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 147 63% 49%; /* Green #2ECC71 - Keeping this for other components */
+    --accent-foreground: 145 63% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 207 82% 51%;
+    --chart-1: 207 82% 51%;
+    --chart-2: 147 63% 49%;
+    --chart-4: 45 90% 55%;
+    --chart-5: 0 84% 60%;
+    
+    /* Unified Sidebar Colors */
+    --sidebar-background: hsl(var(--primary));
+    --sidebar-foreground: hsl(var(--primary-foreground));
+    --sidebar-primary: hsl(var(--primary-foreground));
+    --sidebar-primary-foreground: hsl(var(--primary));
+    --sidebar-accent: hsl(207 82% 61%);
+    --sidebar-accent-foreground: hsl(var(--primary-foreground));
+    --sidebar-border: hsl(207 82% 41%);
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 207 82% 51%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 147 63% 49%; /* Green #2ECC71 */
+    --secondary-foreground: 145 63% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 147 63% 49%;
+    --accent-foreground: 145 63% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 207 82% 51%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    /* Unified Sidebar Colors for Dark Mode */
+    --sidebar-background: hsl(var(--primary));
+    --sidebar-foreground: hsl(var(--primary-foreground));
+    --sidebar-primary: hsl(var(--primary-foreground));
+    --sidebar-primary-foreground: hsl(var(--primary));
+    --sidebar-accent: hsl(207 82% 61%);
+    --sidebar-accent-foreground: hsl(var(--primary-foreground));
+    --sidebar-border: hsl(207 82% 41%);
+    --sidebar-ring: hsl(var(--ring));
+  }
+}
+
+ @layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+ @layer utilities {
+  .animation-fade-in {
+    animation: fade-in 0.5s ease-in-out;
+  }
+  .animation-fade-in-up {
+    animation: fade-in-up 0.6s ease-in-out;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
